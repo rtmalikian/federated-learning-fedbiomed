@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Federated learning without moving patient data: what eight pull requests to Fed-BioMed show about the reliability work underneath the promise"
+type: dataset
+authors:
+  - family-names: "Malikian"
+    given-names: "Raphael T."
+    email: "rtmalikian@gmail.com"
+    orcid: "https://orcid.org/0009-0008-4326-4205"
+    affiliation: "Independent researcher, Palmdale, CA, USA"
+version: "1.0"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25577512"
+url: "https://rtmalikian.github.io/federated-learning-fedbiomed/"
+repository-code: "https://github.com/rtmalikian/federated-learning-fedbiomed"
+license: CC-BY-4.0
+keywords:
+  - federated learning
+  - Fed-BioMed
+  - open-source software
+  - software reliability
+  - resource leak
+  - health data privacy
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: "Malikian"
+      given-names: "Raphael T."
+      orcid: "https://orcid.org/0009-0008-4326-4205"
+  title: "Federated learning without moving patient data: what eight pull requests to Fed-BioMed show about the reliability work underneath the promise"
+  year: 2026
+  publisher: "Zenodo"
+  doi: "10.5281/zenodo.25577512"
+  url: "https://doi.org/10.5281/zenodo.25577512"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25577512"
+    description: "Version DOI (v1, 23 December 2026)"
+  - type: doi
+    value: "10.5281/zenodo.25577511"
+    description: "All-versions (concept) DOI"
