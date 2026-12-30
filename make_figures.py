@@ -1,10 +1,9 @@
-"""Build Figures 1-3 for the Week 6 manuscript from the deposited data.
+"""Build Figures 1 and 2 for the Week 6 manuscript from the deposited data.
 
-All figure inputs are read from week6_pr_dataset.csv and the search JSON
-snapshots in this folder. Nothing is typed as a literal: the script asserts
-the CSV line counts against the per-PR files JSON, and the full-record
-outcome counts against the three author-search pages, so a data correction
-cannot silently leave the figures stale.
+All figure inputs are read from week6_pr_dataset.csv in this folder.
+Nothing is typed as a literal: the script asserts the CSV line counts
+against the per-PR files JSON, so a data correction cannot silently
+leave the figures stale.
 """
 import csv
 import datetime
@@ -40,19 +39,6 @@ for row in rows:
     assert sum(f['additions'] for f in files) == int(row['additions']), n
     assert sum(f['deletions'] for f in files) == int(row['deletions']), n
     assert len(files) == int(row['changed_files']), n
-
-# ---- Full-record outcome counts, recomputed from the search pages ----
-merged = closed = open_ = 0
-for p in ['search_all_p1.json', 'search_all_p2.json', 'search_all_p3.json']:
-    data = json.load(open(os.path.join(HERE, p)))
-    for it in data['items']:
-        if it['state'] == 'open':
-            open_ += 1
-        elif it.get('pull_request', {}).get('merged_at'):
-            merged += 1
-        else:
-            closed += 1
-assert (merged, closed, open_) == (78, 64, 106), (merged, closed, open_)
 
 fb_merged = sum(1 for r in rows if r['merged'] == 'True')
 fb_closed = sum(1 for r in rows if r['merged'] == 'False')
@@ -119,28 +105,4 @@ fig.tight_layout()
 fig.savefig(f'{OUT}/Figure-2.png', dpi=200)
 plt.close()
 
-# ---- Figure 3: full author record by outcome, Fed-BioMed share ----
-fig, ax = plt.subplots(figsize=(8.2, 4.8))
-cats = ['Merged', 'Closed\nunmerged', 'Open']
-full = [merged, closed, open_]
-fb = [fb_merged, fb_closed, fb_open]
-x = range(len(cats))
-ax.bar(x, full, color='#5b7fa6', label='Full author record (n = 248)')
-ax.bar(x, fb, color='#e67e22', label='Fed-BioMed subset (n = 8)')
-for i, v in enumerate(full):
-    ax.text(i, v + 3, str(v), ha='center', fontsize=11)
-for i, v in enumerate(fb):
-    # Fed-BioMed values labelled just above the orange slivers in dark
-    # text (P-6): orange text on the blue bars was unreadable at page scale.
-    ax.text(i, v + 3, str(v), ha='center', fontsize=11, color='#1a1a1a')
-ax.set_xticks(list(x))
-ax.set_xticklabels(cats)
-ax.set_ylabel('Pull requests')
-ax.set_xlabel('Fed-BioMed bars are a subset of the full record, not added to it')
-ax.set_ylim(0, 130)
-ax.set_title('Author record at extraction, 18 November 2026: outcome of 248 pull requests')
-ax.legend(loc='upper left', fontsize=9.5)
-fig.tight_layout()
-fig.savefig(f'{OUT}/Figure-3.png', dpi=200)
-plt.close()
 print('figures done')
